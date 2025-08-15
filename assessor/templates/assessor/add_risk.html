@@ -1,0 +1,14 @@
+<h2>{{ title }}</h2>
+<form method="post">
+    {% csrf_token %}
+
+    <div class="form-group">
+        {{ form.as_p }}
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        {% if 'Category' in title %} Create Category {% else %} Submit Risk {% endif %}
+    </button>
+</form>
+
+<a href="{{ back_url }}" class="btn btn-secondary mt-3">Back</a>
